@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BRINK — Jouw merk. Onze missie.</title>
+<meta name="description" content="Brink helpt ambitieuze bedrijven om online zichtbaar, herkenbaar en professioneel over te komen. Geen grote woorden, gewoon resultaat." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #1D4D2E;
+    --accent: #4CAF72;
+    --cream: #F5F4F0;
+    --light-green: #E8F2EB;
+    --ink: #141412;
+    --muted: #6B6B68;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, .heading {
+    font-family: 'Bebas Neue', sans-serif;
+    line-height: 1.05;
+    letter-spacing: 0.02em;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  /* ---------- NAVBAR ---------- */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--cream);
+    border-bottom: 1px solid rgba(20,20,18,0.06);
+    backdrop-filter: saturate(120%);
+  }
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 32px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    letter-spacing: 0.08em;
+    color: var(--primary);
+  }
+  .logo .dot { color: var(--accent); }
+  .nav-links { display: flex; gap: 36px; align-items: center; }
+  .nav-links a {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--ink);
+    transition: color .2s ease;
+  }
+  .nav-links a:hover { color: var(--primary); }
+  .nav-cta {
+    background: var(--primary);
+    color: var(--cream) !important;
+    padding: 10px 20px;
+    border-radius: 999px;
+    transition: background .2s ease, transform .2s ease;
+  }
+  .nav-cta:hover { background: #163b22; transform: translateY(-1px); }
+
+  .menu-toggle { display: none; background: none; border: 0; cursor: pointer; }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    padding: 120px 0 100px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    background: var(--light-green);
+    border-radius: 50%;
+    z-index: 0;
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 760px; }
+  .eyebrow {
+    display: inline-block;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-size: clamp(64px, 9vw, 140px);
+    color: var(--primary);
+    margin-bottom: 28px;
+  }
+  .hero p {
+    font-size: 20px;
+    color: var(--ink);
+    max-width: 580px;
+    margin-bottom: 36px;
+  }
+  .btn {
+    display: inline-block;
+    background: var(--primary);
+    color: var(--cream);
+    padding: 16px 32px;
+    border-radius: 999px;
+    font-size: 16px;
+    font-weight: 500;
+    transition: background .2s ease, transform .2s ease;
+    border: 0;
+    cursor: pointer;
+  }
+  .btn:hover { background: #163b22; transform: translateY(-2px); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--primary);
+    border: 1.5px solid var(--primary);
+    margin-left: 12px;
+  }
+  .btn-ghost:hover { background: var(--primary); color: var(--cream); }
+
+  /* ---------- SECTIONS ---------- */
+  section { padding: 100px 0; }
+  .section-eyebrow {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 16px;
+  }
+  .section-title {
+    font-size: clamp(40px, 5vw, 64px);
+    color: var(--primary);
+    margin-bottom: 28px;
+    max-width: 720px;
+  }
+  .section-lead {
+    font-size: 18px;
+    color: var(--ink);
+    max-width: 680px;
+    margin-bottom: 64px;
+  }
+
+  /* ---------- OVER BRINK ---------- */
+  .about { background: var(--light-green); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .about-text p {
+    margin-bottom: 20px;
+    font-size: 17px;
+  }
+  .about-card {
+    background: var(--cream);
+    padding: 48px;
+    border-radius: 16px;
+    box-shadow: 0 2px 24px rgba(20,20,18,0.04);
+  }
+  .about-card .heading {
+    font-size: 32px;
+    color: var(--primary);
+    margin-bottom: 16px;
+  }
+  .about-card .stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 32px;
+  }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 14px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  /* ---------- DIENSTEN ---------- */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .service {
+    background: var(--cream);
+    border: 1px solid rgba(20,20,18,0.06);
+    border-radius: 16px;
+    padding: 36px;
+    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    cursor: default;
+  }
+  .service:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(20,20,18,0.08);
+    border-color: var(--accent);
+  }
+  .service .num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    color: var(--accent);
+    margin-bottom: 16px;
+    letter-spacing: 0.1em;
+  }
+  .service h3 {
+    font-size: 28px;
+    color: var(--primary);
+    margin-bottom: 12px;
+  }
+  .service p { color: var(--ink); font-size: 15px; }
+
+  /* ---------- WERKWIJZE ---------- */
+  .process { background: var(--primary); color: var(--cream); }
+  .process .section-eyebrow { color: var(--accent); }
+  .process .section-title { color: var(--cream); }
+  .process .section-lead { color: rgba(245,244,240,0.85); }
+  .process-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+  .step {
+    border-top: 2px solid var(--accent);
+    padding-top: 24px;
+  }
+  .step .step-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 64px;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+  .step h3 {
+    font-size: 24px;
+    color: var(--cream);
+    margin-bottom: 12px;
+  }
+  .step p { font-size: 15px; color: rgba(245,244,240,0.8); }
+
+  /* ---------- REFERENTIES ---------- */
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .testimonial {
+    background: var(--light-green);
+    padding: 36px;
+    border-radius: 16px;
+    position: relative;
+  }
+  .testimonial::before {
+    content: '"';
+    position: absolute;
+    top: 12px; left: 24px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 80px;
+    color: var(--accent);
+    opacity: 0.3;
+    line-height: 1;
+  }
+  .testimonial p {
+    font-size: 16px;
+    color: var(--ink);
+    margin-bottom: 24px;
+    position: relative;
+    z-index: 1;
+  }
+  .testimonial .author {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    color: var(--primary);
+    letter-spacing: 0.05em;
+  }
+  .testimonial .role {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* ---------- CONTACT ---------- */
+  .contact { background: var(--cream); }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .contact-left h2 { font-size: clamp(48px, 6vw, 80px); color: var(--primary); margin-bottom: 24px; }
+  .contact-left p { font-size: 18px; margin-bottom: 32px; max-width: 440px; }
+  .contact-info { margin-top: 32px; }
+  .contact-info-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 16px;
+    font-size: 16px;
+  }
+  .icon-circle {
+    width: 40px; height: 40px;
+    background: var(--light-green);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--primary);
+    font-weight: 700;
+  }
+  .wa-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #25D366;
+    color: white;
+    padding: 14px 24px;
+    border-radius: 999px;
+    font-weight: 500;
+    margin-top: 8px;
+    transition: transform .2s ease;
+  }
+  .wa-btn:hover { transform: translateY(-2px); }
+
+  form {
+    background: var(--light-green);
+    padding: 40px;
+    border-radius: 16px;
+    display: grid;
+    gap: 20px;
+  }
+  form label {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--primary);
+    font-weight: 500;
+    display: block;
+    margin-bottom: 8px;
+  }
+  form input, form textarea {
+    width: 100%;
+    background: var(--cream);
+    border: 1px solid transparent;
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-family: inherit;
+    font-size: 15px;
+    color: var(--ink);
+    transition: border-color .2s ease;
+  }
+  form input:focus, form textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+  form textarea { min-height: 120px; resize: vertical; }
+  form button {
+    justify-self: start;
+    background: var(--primary);
+    color: var(--cream);
+    border: 0;
+    padding: 16px 32px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background .2s ease, transform .2s ease;
+  }
+  form button:hover { background: #163b22; transform: translateY(-2px); }
+
+  /* ---------- FOOTER ---------- */
+  footer {
+    background: var(--primary);
+    color: var(--cream);
+    padding: 56px 0 32px;
+  }
+  .footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    letter-spacing: 0.08em;
+    color: var(--cream);
+  }
+  .footer-logo .dot { color: var(--accent); }
+  .footer-tag {
+    font-size: 14px;
+    color: rgba(245,244,240,0.7);
+  }
+  .footer-copy {
+    width: 100%;
+    border-top: 1px solid rgba(245,244,240,0.15);
+    padding-top: 24px;
+    margin-top: 32px;
+    font-size: 13px;
+    color: rgba(245,244,240,0.6);
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 900px) {
+    .container, .nav-inner { padding-left: 24px; padding-right: 24px; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+    .services-grid, .testimonials-grid { grid-template-columns: 1fr; }
+    .process-grid { grid-template-columns: repeat(2, 1fr); }
+    section { padding: 72px 0; }
+    .hero { padding: 80px 0 60px; }
+    .nav-links { display: none; }
+    .menu-toggle { display: block; font-size: 24px; color: var(--primary); }
+  }
+  @media (max-width: 540px) {
+    .process-grid { grid-template-columns: 1fr; }
+    .btn-ghost { margin-left: 0; margin-top: 12px; display: block; text-align: center; }
+    .hero p { font-size: 17px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-inner">
+    <a href="#top" class="logo">BRINK<span class="dot">.</span></a>
+    <div class="nav-links">
+      <a href="#over">Over</a>
+      <a href="#diensten">Diensten</a>
+      <a href="#werkwijze">Werkwijze</a>
+      <a href="#referenties">Referenties</a>
+      <a href="#contact" class="nav-cta">Contact</a>
+    </div>
+    <button class="menu-toggle" aria-label="Menu">☰</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="container">
+    <div class="hero-content">
+      <span class="eyebrow">Freelance Marketing Bureau</span>
+      <h1>Jouw merk.<br />Onze missie.</h1>
+      <p>Brink helpt ambitieuze bedrijven om online zichtbaar, herkenbaar en professioneel over te komen. Geen grote woorden, gewoon resultaat.</p>
+      <a href="#contact" class="btn">Laten we kennismaken</a>
+      <a href="#diensten" class="btn btn-ghost">Bekijk diensten</a>
+    </div>
+  </div>
+</section>
+
+<!-- OVER BRINK -->
+<section class="about" id="over">
+  <div class="container">
+    <span class="section-eyebrow">Over Brink</span>
+    <h2 class="section-title">Een bureau voelt zwaar.<br />Brink voelt persoonlijk.</h2>
+
+    <div class="about-grid">
+      <div class="about-text">
+        <p>Ik ben Renzo — communicatie- en marketingstudent, en oprichter van Brink. Ik startte dit bureau omdat ik geloof dat kleine en middelgrote bedrijven dezelfde slimme marketing verdienen als de grote spelers, maar dan zonder de prijs en het ego van een groot bureau.</p>
+        <p>Geen lange offertes vol vakjargon. Geen meetings om de meeting voor te bereiden. Wel directe lijnen, eerlijk advies en scherpe uitvoering. Jij weet altijd waar je staat — want je werkt rechtstreeks met mij.</p>
+        <p>Ik werk met bewezen methodes en slimme tools. Dat betekent: snel schakelen, scherp blijven, en resultaat dat je kunt meten.</p>
+      </div>
+      <div class="about-card">
+        <span class="heading">Wat je krijgt</span>
+        <p style="font-size:16px;color:var(--muted);">Een externe marketingafdeling die meedenkt, uitvoert en groeit met je mee.</p>
+        <div class="stats">
+          <div>
+            <div class="stat-num">1-op-1</div>
+            <div class="stat-label">Direct contact met Renzo</div>
+          </div>
+          <div>
+            <div class="stat-num">7d</div>
+            <div class="stat-label">Eerste content live</div>
+          </div>
+          <div>
+            <div class="stat-num">100%</div>
+            <div class="stat-label">Goedkeuring vooraf</div>
+          </div>
+          <div>
+            <div class="stat-num">∞</div>
+            <div class="stat-label">Vragen via WhatsApp</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIENSTEN -->
+<section id="diensten">
+  <div class="container">
+    <span class="section-eyebrow">Diensten</span>
+    <h2 class="section-title">Alles wat je nodig hebt om online te groeien.</h2>
+    <p class="section-lead">Van strategie tot content, van website tot advertenties — Brink dekt het volledige speelveld van moderne marketing. Kies wat je nodig hebt, of laat het hele pakket aan ons over.</p>
+
+    <div class="services-grid">
+      <div class="service">
+        <div class="num">01</div>
+        <h3>Social media beheer</h3>
+        <p>Strategie, content, planning en publicatie. We bouwen een trouwe community rond jouw merk — met posts die mensen écht willen zien.</p>
+      </div>
+      <div class="service">
+        <div class="num">02</div>
+        <h3>Contentstrategie</h3>
+        <p>Maandelijkse plannen, contentpijlers en kalenders. Geen losse posts, maar een verhaal dat klopt — van eerste indruk tot klantbinding.</p>
+      </div>
+      <div class="service">
+        <div class="num">03</div>
+        <h3>Website onderhoud</h3>
+        <p>Teksten bijwerken, SEO optimaliseren, structuur verbeteren. Jouw website blijft up-to-date, vindbaar en overtuigend.</p>
+      </div>
+      <div class="service">
+        <div class="num">04</div>
+        <h3>Content schrijven</h3>
+        <p>Captions, blogs, nieuwsbrieven en websiteteksten. Helder, persoonlijk en met een herkenbare stem die past bij jouw merk.</p>
+      </div>
+      <div class="service">
+        <div class="num">05</div>
+        <h3>SEO &amp; advertenties</h3>
+        <p>Beter vindbaar in Google, slimme advertenties en sterke aanwezigheid op Google Mijn Bedrijf. We sturen op meetbaar resultaat.</p>
+      </div>
+      <div class="service">
+        <div class="num">06</div>
+        <h3>Video &amp; foto productie</h3>
+        <p>Scripts, AI video tools en briefings voor fotografen. Visuals die je merk professioneel laten ogen — zonder peperduur productiebudget.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WERKWIJZE -->
+<section class="process" id="werkwijze">
+  <div class="container">
+    <span class="section-eyebrow">Werkwijze</span>
+    <h2 class="section-title">Vier stappen.<br />Geen ruis.</h2>
+    <p class="section-lead">We werken volgens een vast ritme zodat jij altijd weet wat je krijgt en wanneer. Voorspelbaar in proces, scherp in uitvoering.</p>
+
+    <div class="process-grid">
+      <div class="step">
+        <div class="step-num">01</div>
+        <h3>Kennismaking &amp; strategie</h3>
+        <p>We brengen jouw merk, doelgroep en doelen in kaart. Daarna stellen we een plan op dat past — geen template, maar maatwerk.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <h3>Uitvoering &amp; content</h3>
+        <p>Wij maken de content: posts, teksten, visuals, video's. Alles volgens jouw huisstijl en op de plek waar jouw doelgroep zit.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h3>Goedkeuring &amp; publicatie</h3>
+        <p>Niets gaat live zonder jouw akkoord. Na goedkeuring plannen we alles in en zorgen we voor stipte publicatie.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <h3>Meten &amp; optimaliseren</h3>
+        <p>Elke maand kijken we wat werkt en wat beter kan. Op basis van data sturen we bij — zo blijft het groeien.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REFERENTIES -->
+<section id="referenties">
+  <div class="container">
+    <span class="section-eyebrow">Referenties</span>
+    <h2 class="section-title">Wat klanten over Brink zeggen.</h2>
+    <p class="section-lead">Klanten kiezen Brink voor de persoonlijke aanpak en blijven om de resultaten. Een greep uit de reacties van bedrijven die met ons groeien.</p>
+
+    <div class="testimonials-grid">
+      <div class="testimonial">
+        <p>Eindelijk een marketingpartner die meedenkt zonder uren te factureren voor een telefoontje. Renzo pakt aan en levert.</p>
+        <div class="author">VOORBEELD KLANT 1</div>
+        <div class="role">Eigenaar — Sector A</div>
+      </div>
+      <div class="testimonial">
+        <p>Onze social media is in drie maanden onherkenbaar veranderd. Strakke content, duidelijke planning, scherpe analyses.</p>
+        <div class="author">VOORBEELD KLANT 2</div>
+        <div class="role">Marketing — Sector B</div>
+      </div>
+      <div class="testimonial">
+        <p>Brink voelt als een interne collega. Korte lijnen, snelle reactie en altijd kwaliteit. Echt een aanrader.</p>
+        <div class="author">VOORBEELD KLANT 3</div>
+        <div class="role">Directeur — Sector C</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-left">
+        <span class="section-eyebrow">Contact</span>
+        <h2>Klaar om te groeien?</h2>
+        <p>Plan een vrijblijvende kennismaking. Binnen 24 uur hoor je van mij — op werkdagen meestal sneller.</p>
+
+        <div class="contact-info">
+          <div class="contact-info-item">
+            <div class="icon-circle">@</div>
+            <span>renzovbrink@gmail.com</span>
+          </div>
+          <div class="contact-info-item">
+            <div class="icon-circle">#</div>
+            <span>Beschikbaar ma–vr, 17:00–19:00</span>
+          </div>
+        </div>
+
+        <a href="https://wa.me/" class="wa-btn">
+          <span>●</span> WhatsApp Renzo direct
+        </a>
+      </div>
+
+      <form onsubmit="event.preventDefault(); alert('Bericht verstuurd — Renzo neemt binnen 24 uur contact op.');">
+        <div>
+          <label for="naam">Naam</label>
+          <input type="text" id="naam" name="naam" required placeholder="Jouw naam" />
+        </div>
+        <div>
+          <label for="bedrijf">Bedrijf</label>
+          <input type="text" id="bedrijf" name="bedrijf" required placeholder="Bedrijfsnaam" />
+        </div>
+        <div>
+          <label for="email">E-mail</label>
+          <input type="email" id="email" name="email" required placeholder="jij@bedrijf.nl" />
+        </div>
+        <div>
+          <label for="bericht">Bericht</label>
+          <textarea id="bericht" name="bericht" required placeholder="Waar kan Brink mee helpen?"></textarea>
+        </div>
+        <button type="submit">Verstuur bericht</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-logo">BRINK<span class="dot">.</span></div>
+        <div class="footer-tag">Fris. Energiek. Resultaat.</div>
+      </div>
+      <div style="font-size:14px;color:rgba(245,244,240,0.75);">
+        <div>renzovbrink@gmail.com</div>
+        <div>Freelance Marketing Bureau</div>
+      </div>
+    </div>
+    <div class="footer-copy">
+      © 2026 Brink — Alle rechten voorbehouden. Gemaakt met aandacht in Nederland.
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
